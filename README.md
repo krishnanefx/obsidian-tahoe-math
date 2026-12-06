@@ -30,6 +30,7 @@ Variables and functions carry down the note, so later lines can use earlier ones
 - **Answers show as you type.** Nothing is written into your note until you want it.
 - **Keep an answer:** click it, or press Tab at the end of the line, and it's written in.
 - **Use the answer above:** `prev` is the last answer in the note, so `2 * 21 =` then `prev + 8 =` gives **50**. If your note defines its own `prev`, that one is used.
+- **Values from properties:** a number in the note's properties is a variable, so with `price: $12.50` and `guests: 4` at the top, `price * guests =` gives **$50.00**. A unit works too (`trip: 5 km`). Dates, times, text, and names maths already uses (such as `day` or `max`) are left alone, and a line in the note that defines the same name wins.
 - **Add up a list:** `@total` (or `@sum`) is the answers above it added up, back to the last blank line or heading, so `$24 =`, `$5 =`, then `@total =` gives **$29.00**.
 - **Write every answer in at once:** run *Write all answers into this note* from the command palette.
 - **Reading view** shows the answers too.
@@ -56,7 +57,7 @@ With the companion plugin [Tahoe Intelligence](https://github.com/krishnanefx/ob
 - Numerals' `@prev` is `prev` in Tahoe Math.
 - Numerals treats a currency as a unit (`7,200 USD`). Tahoe Math keeps the symbol you typed and shows cents (`$50.00`).
 
-**Numerals does things Tahoe Math doesn't:** values from frontmatter, Dataview and other notes; writing results back as Dataview fields; TeX and highlighted render styles; a choice of layouts and number formats; and autocomplete.
+**Numerals does things Tahoe Math doesn't:** values from Dataview and other notes (Tahoe Math reads numbers from the note's own properties only); writing results back as Dataview fields; TeX and highlighted render styles; a choice of layouts and number formats; and autocomplete.
 
 **Side by side:** Numerals works inside its blocks and `#:` code, and Tahoe Math on plain lines, so each leaves the other's text alone.
 

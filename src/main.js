@@ -383,6 +383,9 @@ function evaluateTail(expr, scope) {
  * Code blocks, front matter, maths blocks and setext underlines are skipped.
  */
 const IDENT = /[A-Za-z_\u00C0-\u024F][\w\u00C0-\u024F]*/g;
+const PROPERTY = /^([A-Za-z_\u00C0-\u024F][\w\u00C0-\u024F]*)\s*:\s*(\S.*?)\s*$/;
+// A number, with a currency symbol before it or a unit after it: not a date (2026-12-06) or a time (12:30).
+const PROPERTY_VALUE = /^-?[$\u20AC\u00A3\u00A5]?\s?\d[\d,]*(?:\.\d+)?(?:\s*[A-Za-z][A-Za-z\d/^ ]*)?$/;
 
 function analyse(lines, settings) {
   const scope = {};
@@ -408,6 +411,18 @@ function analyse(lines, settings) {
       delete scope[TOTAL_NAME];
     }
   };
+  // A property that is a number ("price: $12.50", "distance: 5 km") is a
+  // variable for the whole note. Dates, times, text, lists, and names that are
+  // units or functions ("m", "day", "max") are left alone.
+  const property = (raw) => {
+    const m = PROPERTY.exec(raw);
+    if (!m) return;
+    const value = m[2].replace(/^(["'])(.*)\1$/, "$2").trim();
+    if (!PROPERTY_VALUE.test(value) || isUnit(m[1]) || m[1] in engine()) return;
+    if (!tryEvaluate(`${m[1]} = ${value}`, scope).ok) return;
+    const sym = (CURRENCY.exec(value) || [null])[0];
+    if (sym) currencyOf[m[1]] = sym;
+  };
   const results = [];
   results.unresolved = []; // lines in words that might be worked out by Tahoe Intelligence
   let inFence = null;
@@ -425,6 +440,7 @@ function analyse(lines, settings) {
 
     if (inFrontmatter) {
       if (n > 0 && /^(---|\.\.\.)\s*$/.test(raw)) inFrontmatter = false;
+      else if (n > 0) property(raw);
       continue;
     }
     const fence = /^\s*(?:>\s*)*(`{3,}|~{3,})/.exec(raw);
