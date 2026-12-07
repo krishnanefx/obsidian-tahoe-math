@@ -305,7 +305,7 @@ function preprocess(expr) {
 
 // "9 day" → "9 days"
 function pluralUnits(text) {
-  return text.replace(/^(-?[\d.,]+(?:e[+-]?\d+)?) (second|minute|hour|day|week|month|year)$/, (m, n, u) => (Number(n.replace(/,/g, "")) === 1 ? m : `${n} ${u}s`));
+  return text.replace(/^(-?[\d.,]+(?:e[+-]?\d+)?) (second|minute|hour|day|week|month|year)$/, (m, n, u) => (Math.abs(Number(n.replace(/,/g, ""))) === 1 ? m : `${n} ${u}s`));
 }
 
 function formatValue(value, { currency, precision, thousands, sciExponent }) {
