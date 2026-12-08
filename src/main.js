@@ -303,9 +303,16 @@ function preprocess(expr) {
   return e;
 }
 
-// "9 day" → "9 days"
+// "9 day" → "9 days", and exactly one of a plural unit is singular: "1 days" → "1 day", "1 feet" → "1 foot"
+const UNIT_FORMS = { second: "seconds", minute: "minutes", hour: "hours", day: "days", week: "weeks", month: "months", year: "years", inch: "inches", foot: "feet" };
+const PLURAL_TO_SINGULAR = Object.fromEntries(Object.entries(UNIT_FORMS).map(([one, many]) => [many, one]));
 function pluralUnits(text) {
-  return text.replace(/^(-?[\d.,]+(?:e[+-]?\d+)?) (second|minute|hour|day|week|month|year)$/, (m, n, u) => (Math.abs(Number(n.replace(/,/g, ""))) === 1 ? m : `${n} ${u}s`));
+  const names = [...Object.keys(UNIT_FORMS), ...Object.keys(PLURAL_TO_SINGULAR)].join("|");
+  return text.replace(new RegExp(`^(-?[\\d.,]+(?:e[+-]?\\d+)?) (${names})$`), (m, n, u) => {
+    const one = Math.abs(Number(n.replace(/,/g, ""))) === 1;
+    const singular = PLURAL_TO_SINGULAR[u] || u;
+    return `${n} ${one ? singular : UNIT_FORMS[singular]}`;
+  });
 }
 
 function formatValue(value, { currency, precision, thousands, sciExponent }) {
