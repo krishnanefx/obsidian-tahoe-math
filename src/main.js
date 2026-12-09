@@ -285,6 +285,9 @@ const CURRENCY = /[$€£¥]/;
 const TOTAL = /@(?:total|sum)\b/i;
 const TOTAL_NAME = "__tahoeTotal";
 
+const SPLIT_UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|weeks?|days?|years?|yrs?|feet|foot|ft|inch(?:es)?|miles?|yards?)";
+const SPLIT_AMOUNT = new RegExp(`(^|[^\\w.])((?:\\d+(?:\\.\\d+)?\\s*${SPLIT_UNIT}\\s+)+\\d+(?:\\.\\d+)?\\s*${SPLIT_UNIT})(?![\\w.])`, "gi");
+
 function preprocess(expr) {
   let e = expr
     .replace(/@(?:total|sum)\b/gi, TOTAL_NAME)
@@ -292,6 +295,8 @@ function preprocess(expr) {
     .replace(/÷/g, "/")
     .replace(/−/g, "-")
     .replace(/(\d),(?=\d{3}\b)/g, "$1"); // 1,234 → 1234
+  // "1 hour 30 minutes" → (1 hour + 30 minutes), "5 feet 3 inches" likewise: one amount said in two or more units
+  e = e.replace(SPLIT_AMOUNT, (m, lead, amount) => `${lead}(${amount.split(/\s+(?=\d)/).join(" + ")})`);
   // "20% of 80" → 0.2 * (80)
   e = e.replace(/(\d+(?:\.\d+)?)\s*%\s*of\s+/gi, "($1/100) * ");
   // "80 + 15%" → 80 * (1 + 0.15)   (the way calculators treat it)
