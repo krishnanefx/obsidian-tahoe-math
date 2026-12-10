@@ -328,7 +328,11 @@ function formatValue(value, { currency, precision, thousands, sciExponent }) {
   if (typeof value === "boolean") return value ? "true" : "false";
   if (typeof value === "number") {
     if (!isFinite(value)) return null;
-    if (currency) return `${currency}${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping })}`;
+    if (currency) {
+      // The sign goes before the symbol: -$5.00, not $-5.00 (and a negative that rounds to zero has no sign).
+      const cents = Math.abs(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping });
+      return `${value < 0 && /[1-9]/.test(cents) ? "-" : ""}${currency}${cents}`;
+    }
     const abs = Math.abs(value);
     if (abs !== 0 && (abs >= 10 ** (Number(sciExponent) || 15) || abs < 1e-6)) return math.format(value, { notation: "exponential", precision: 6 });
     // Significant digits, but never fewer than the whole-number part has.
