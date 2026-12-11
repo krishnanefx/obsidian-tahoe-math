@@ -346,7 +346,8 @@ function formatValue(value, { currency, precision, thousands, sciExponent }) {
         const x = Number(n);
         return Math.abs(x) < 1e15 && Math.abs(x) >= 1e-6 ? x.toLocaleString(undefined, { maximumSignificantDigits: Math.min(precision, 8), useGrouping }) : n;
       });
-      return pluralUnits(text);
+      // "32.187 km / h" → "32.187 km/h"
+      return pluralUnits(text.replace(/([A-Za-z0-9^]) \/ (?=[A-Za-z])/g, "$1/"));
     }
     if (value.isComplex || value.isFraction || value.isBigNumber) return math.format(value, { precision });
     if (value.isMatrix || Array.isArray(value)) return math.format(value, { precision });
