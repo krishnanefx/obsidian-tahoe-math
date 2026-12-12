@@ -309,7 +309,7 @@ function preprocess(expr) {
 }
 
 // "9 day" → "9 days", and exactly one of a plural unit is singular: "1 days" → "1 day", "1 feet" → "1 foot"
-const UNIT_FORMS = { second: "seconds", minute: "minutes", hour: "hours", day: "days", week: "weeks", month: "months", year: "years", inch: "inches", foot: "feet" };
+const UNIT_FORMS = { second: "seconds", minute: "minutes", hour: "hours", day: "days", week: "weeks", month: "months", year: "years", inch: "inches", foot: "feet", bit: "bits", byte: "bytes" };
 const PLURAL_TO_SINGULAR = Object.fromEntries(Object.entries(UNIT_FORMS).map(([one, many]) => [many, one]));
 function pluralUnits(text) {
   const names = [...Object.keys(UNIT_FORMS), ...Object.keys(PLURAL_TO_SINGULAR)].join("|");
