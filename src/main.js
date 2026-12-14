@@ -285,7 +285,7 @@ const CURRENCY = /[$€£¥]/;
 const TOTAL = /@(?:total|sum)\b/i;
 const TOTAL_NAME = "__tahoeTotal";
 
-const SPLIT_UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|weeks?|days?|years?|yrs?|feet|foot|ft|inch(?:es)?|miles?|yards?)";
+const SPLIT_UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|weeks?|days?|years?|yrs?|feet|foot|ft|inch(?:es)?|in(?=\\s*(?:$|[=+*/)-]|to\\b|as\\b))|miles?|yards?)";
 const SPLIT_AMOUNT = new RegExp(`(^|[^\\w.])((?:\\d+(?:\\.\\d+)?\\s*${SPLIT_UNIT}\\s+)+\\d+(?:\\.\\d+)?\\s*${SPLIT_UNIT})(?![\\w.])`, "gi");
 
 function preprocess(expr) {
