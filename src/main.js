@@ -295,6 +295,8 @@ function preprocess(expr) {
     .replace(/÷/g, "/")
     .replace(/−/g, "-")
     .replace(/(\d),(?=\d{3}\b)/g, "$1"); // 1,234 → 1234
+  // "30 min" is minutes, not the min() function (which would quietly drop the 30)
+  e = e.replace(/(\d)\s*min\b(?!\s*\()/gi, "$1 minutes");
   // "1 hour 30 minutes" → (1 hour + 30 minutes), "5 feet 3 inches" likewise: one amount said in two or more units
   e = e.replace(SPLIT_AMOUNT, (m, lead, amount) => `${lead}(${amount.split(/\s+(?=\d)/).join(" + ")})`);
   // "20% of 80" → 0.2 * (80)
