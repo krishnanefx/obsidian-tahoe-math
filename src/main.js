@@ -285,7 +285,7 @@ const CURRENCY = /[$€£¥]/;
 const TOTAL = /@(?:total|sum)\b/i;
 const TOTAL_NAME = "__tahoeTotal";
 
-const SPLIT_UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|weeks?|days?|months?|years?|yrs?|feet|foot|ft|inch(?:es)?|in(?=\\s*(?:$|[=+*/)-]|to\\b|as\\b))|miles?|mi|yards?|km|cm|mm|ml|m|s|gallons?|gal|quarts?|qt|pints?|pt|cups?|liters?|litres?|l|pounds?|lbs?|ounces?|oz|kilograms?|kg|grams?|g)";
+const SPLIT_UNIT = "(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|weeks?|days?|months?|years?|yrs?|feet|foot|ft|inch(?:es)?|in(?=\\s*(?:$|[=+*/)-]|to\\b|as\\b))|miles?|mi|yards?|yd|km|cm|mm|ml|m|s|gallons?|gal|quarts?|qt|pints?|pt|cups?|liters?|litres?|l|pounds?|lbs?|ounces?|oz|kilograms?|kg|grams?|g|petabytes?|pb|terabytes?|tb|gigabytes?|gb|megabytes?|mb|kilobytes?|kb)";
 const SPLIT_AMOUNT = new RegExp(`(^|[^\\w.])((?:\\d+(?:\\.\\d+)?\\s*${SPLIT_UNIT}\\s+)+\\d+(?:\\.\\d+)?\\s*${SPLIT_UNIT})(?![\\w.])`, "gi");
 
 function preprocess(expr) {
