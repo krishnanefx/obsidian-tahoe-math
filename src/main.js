@@ -145,6 +145,8 @@ export function setAngleUnit(unit) {
 function setUp(math) {
   // Everyday names mathjs doesn't know.
   math.createUnit({ pound: { definition: "1 lbm", aliases: ["pounds"] }, mph: "1 mi/hr", kph: { definition: "1 km/hr", aliases: ["kmh"] } });
+  // Kitchen and sea measures: mathjs spells out teaspoon and tablespoon, and has no knot or nautical mile.
+  math.createUnit({ tsp: "1 teaspoon", tbsp: "1 tablespoon", nmi: { definition: "1852 m", aliases: ["nauticalmile", "nauticalmiles"] }, knot: { definition: "1 nmi/hr", aliases: ["knots", "kn", "kt"] } });
 
   // mathjs functions, available in notes (and to plain-English rewrites).
   math.import(
