@@ -148,6 +148,9 @@ function setUp(math) {
   // Kitchen and sea measures: mathjs spells out teaspoon and tablespoon, and has no knot or nautical mile.
   math.createUnit({ tsp: "1 teaspoon", tbsp: "1 tablespoon", nmi: { definition: "1852 m", aliases: ["nauticalmile", "nauticalmiles"] }, knot: { definition: "1 nmi/hr", aliases: ["knots", "kn", "kt"] } });
 
+  // Food energy: mathjs has no calorie (a calorie is 4.184 J, a kilocalorie 1000 of them).
+  math.createUnit({ cal: { definition: "4.184 J", aliases: ["calorie", "calories"] }, kcal: { definition: "4184 J", aliases: ["kilocalorie", "kilocalories"] } });
+
   // mathjs functions, available in notes (and to plain-English rewrites).
   math.import(
     {
