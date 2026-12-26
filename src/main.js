@@ -151,6 +151,9 @@ function setUp(math) {
   // Food energy: mathjs has no calorie (a calorie is 4.184 J, a kilocalorie 1000 of them).
   math.createUnit({ cal: { definition: "4.184 J", aliases: ["calorie", "calories"] }, kcal: { definition: "4184 J", aliases: ["kilocalorie", "kilocalories"] } });
 
+  // Astronomy and land: a light-year is 9,460,730,472,580,800 m, an astronomical unit 149,597,870,700 m, a hectare 10,000 m².
+  math.createUnit({ ly: { definition: "9460730472580800 m", aliases: ["lightyear", "lightyears"] }, au: { definition: "149597870700 m", aliases: ["astronomicalunit", "astronomicalunits"] }, ha: "10000 m^2" });
+
   // mathjs functions, available in notes (and to plain-English rewrites).
   math.import(
     {
