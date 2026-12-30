@@ -154,6 +154,9 @@ function setUp(math) {
   // Astronomy and land: a light-year is 9,460,730,472,580,800 m, an astronomical unit 149,597,870,700 m, a hectare 10,000 m².
   math.createUnit({ ly: { definition: "9460730472580800 m", aliases: ["lightyear", "lightyears"] }, au: { definition: "149597870700 m", aliases: ["astronomicalunit", "astronomicalunits"] }, ha: "10000 m^2" });
 
+  // Old lengths and gems: a fathom is 6 ft, a furlong 660 ft, a league 3 mi, a parsec 30,856,775,814,913,673 m, a carat 0.2 g.
+  math.createUnit({ fathom: { definition: "6 ft", aliases: ["fathoms"] }, furlong: { definition: "660 ft", aliases: ["furlongs"] }, league: { definition: "3 mi", aliases: ["leagues"] }, parsec: { definition: "30856775814913673 m", aliases: ["parsecs"] }, carat: { definition: "0.2 g", aliases: ["carats"] } });
+
   // mathjs functions, available in notes (and to plain-English rewrites).
   math.import(
     {
