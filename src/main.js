@@ -157,6 +157,9 @@ function setUp(math) {
   // Old lengths and gems: a fathom is 6 ft, a furlong 660 ft, a league 3 mi, a parsec 30,856,775,814,913,673 m, a carat 0.2 g.
   math.createUnit({ fathom: { definition: "6 ft", aliases: ["fathoms"] }, furlong: { definition: "660 ft", aliases: ["furlongs"] }, league: { definition: "3 mi", aliases: ["leagues"] }, parsec: { definition: "30856775814913673 m", aliases: ["parsecs"] }, carat: { definition: "0.2 g", aliases: ["carats"] } });
 
+  // Heat, grain and data rates: a BTU is 1,055.056 J, a US bushel 2,150.42 in³ (a peck a quarter of one), a pennyweight 1.55517384 g, a Mbps a million bits a second.
+  math.createUnit({ btu: { definition: "1055.056 J", aliases: ["btus"] }, bushel: { definition: "2150.42 in^3", aliases: ["bushels"] }, peck: { definition: "537.605 in^3", aliases: ["pecks"] }, pennyweight: { definition: "1.55517384 g", aliases: ["pennyweights", "dwt"] }, kbps: "1000 bits/s", mbps: "1000000 bits/s", gbps: "1000000000 bits/s" });
+
   // mathjs functions, available in notes (and to plain-English rewrites).
   math.import(
     {
