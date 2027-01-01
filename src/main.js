@@ -160,6 +160,9 @@ function setUp(math) {
   // Heat, grain and data rates: a BTU is 1,055.056 J, a US bushel 2,150.42 in³ (a peck a quarter of one), a pennyweight 1.55517384 g, a Mbps a million bits a second.
   math.createUnit({ btu: { definition: "1055.056 J", aliases: ["btus"] }, bushel: { definition: "2150.42 in^3", aliases: ["bushels"] }, peck: { definition: "537.605 in^3", aliases: ["pecks"] }, pennyweight: { definition: "1.55517384 g", aliases: ["pennyweights", "dwt"] }, kbps: "1000 bits/s", mbps: "1000000 bits/s", gbps: "1000000000 bits/s" });
 
+  // A cord of firewood is 128 ft³, a pica 1/6 in, a thou 0.001 in, and a rpm one turn a minute.
+  math.createUnit({ cord: { definition: "128 ft^3", aliases: ["cords"] }, pica: { definition: "0.16666666666666666 in", aliases: ["picas"] }, thou: "0.001 in", rpm: "360 deg/min" });
+
   // mathjs functions, available in notes (and to plain-English rewrites).
   math.import(
     {
